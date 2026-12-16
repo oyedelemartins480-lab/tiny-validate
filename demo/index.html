@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tiny-validate demo</title>
+<style>
+  :root { --ink: #1d1a2b; --muted: #5f5a72; --line: #cfcbdc; --primary: #4b35c4; --bad: #b4232c; }
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; background: #eeebf7; color: var(--ink); font: 1rem/1.5 system-ui, "Segoe UI", sans-serif; }
+  form { width: 100%; max-width: 440px; padding: 32px 28px; background: #fff; border-radius: 20px; }
+  h1 { font-size: 1.625rem; letter-spacing: -.02em; line-height: 1.2; margin-bottom: 20px; }
+  label { display: grid; gap: 6px; margin-top: 16px; font-weight: 600; font-size: .9375rem; }
+  input { font: inherit; font-weight: 400; min-height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; width: 100%; }
+  input:focus-visible, button:focus-visible { outline: 3px solid #a99bf0; outline-offset: 1px; }
+  [aria-invalid] { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
+  .tv-error { color: var(--bad); font-size: .9375rem; margin-top: 6px; }
+  .tv-error::before { content: "! "; font-weight: 700; }
+  button { margin-top: 24px; width: 100%; min-height: 52px; border: 0; border-radius: 12px; background: var(--primary); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  button:hover { background: #3c29a6; }
+  .done { text-align: center; color: var(--muted); } .done h1 { color: var(--ink); margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<form>
+  <h1>Create your account</h1>
+  <label>Full name <input name="name" autocomplete="name"></label>
+  <label>Phone number <input name="phone" type="tel" autocomplete="tel"></label>
+  <label>Password <input name="password" type="password" autocomplete="new-password"></label>
+  <label>Password again <input name="again" type="password" autocomplete="new-password"></label>
+  <button>Create account</button>
+</form>
+<script src="../tiny-validate.js"></script>
+<script>
+  const { rules: r, attach } = TinyValidate;
+  const form = document.querySelector("form");
+  attach(form, {
+    name: r.required("Tell us your name"),
+    phone: [r.required("We need a number to reach you"), r.phoneNG()],
+    password: [r.required("Choose a password"), r.min(8)],
+    again: [r.required("Type the password again"), r.same("password")],
+  }, (values) => {
+    const done = document.createElement("div");
+    done.className = "done";
+    const h = document.createElement("h1");
+    h.textContent = `Welcome, ${values.name.trim().split(" ")[0]}`;
+    done.append(h, "This is a demo, so nothing was sent.");
+    form.replaceChildren(done);
+  });
+</script>
+</body>
+</html>

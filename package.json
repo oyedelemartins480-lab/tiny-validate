@@ -1,0 +1,11 @@
+{
+  "name": "tiny-validate",
+  "version": "0.1.0",
+  "description": "Form validation in one small file, with errors people understand",
+  "main": "tiny-validate.js",
+  "files": ["tiny-validate.js"],
+  "scripts": { "test": "node --test" },
+  "license": "MIT",
+  "author": "Martins Oyedele",
+  "repository": "github:oyedelemartins480-lab/tiny-validate"
+}
